@@ -22,7 +22,8 @@ Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user f
 **`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
 cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
 tell the user they can retry it in Sofia, from their campaigns (Retry), which does not count as a
-new campaign. Do not create another campaign for it. Before
+new campaign; once its three retries are used up, the Sofia team takes over (Contact support). Do
+not create another campaign for it. Before
 accepting, `remove_planned_publication` drops an entry, `edit_planned_publication` changes an
 entry's title, text, day or time as the user dictates, and `attach_campaign_media` adds a visual.
 
