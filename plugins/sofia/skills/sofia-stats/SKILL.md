@@ -10,7 +10,8 @@ description: >-
 
 Six tools: `get_cross_network_insights`, `get_network_insights`, `list_network_publications`,
 `get_publication_metrics`, `list_post_comments`, `get_content_audit`. They need the `stats` scope,
-granted separately — the first refusal is Sofia asking the user, not a bug.
+which the first consent asks for with the others: an `insufficient_scope` means the user narrowed
+the grant, and they re-authorize the connector in Sofia.
 
 ## Read `status` before `value`
 

@@ -1,6 +1,6 @@
 # Sofia (Claude Code plugin)
 
-Drive **Sofia**, the multi-channel AI social-publishing platform, from Claude Code.
+Drive **Sofia**, the multi-channel AI social-publishing platform, from Claude: Claude Code, claude.ai and Cowork.
 
 ## Install
 
@@ -23,17 +23,17 @@ Any valid Sofia account works. There is no waiting list.
 ## What you are agreeing to
 
 The consent screen names the application asking, the domain it will redirect to, and the
-permissions it wants. Sofia asks for them **one at a time**, as they become necessary:
+permissions it wants. The first consent asks for all four at once: claude.ai does not come back
+for a narrower one later, so asking one at a time left it stuck on a refusal.
 
 | Scope | What it opens |
 | --- | --- |
-| `read` | profile, connected accounts, media library, publications, campaigns |
+| `read` | profile, connected accounts, media library, publications, campaigns, plan |
 | `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network — nothing is sent to a network |
 | `publish` | send a post, schedule one, accept a campaign plan |
 | `stats` | reach, engagement, per-post metrics, comments |
 
-The first connection asks only for `read`. The day you ask for something to be published, Sofia
-asks again, for `publish` alone. You always see what changed.
+You can narrow the grant when you consent; a tool outside it answers `insufficient_scope`.
 
 An application you do not recognise is flagged as such on the consent screen. A recognised
 integration is only ever labelled recognised when **both** its declared identity and its
@@ -55,32 +55,41 @@ Leave one, and the connector loses it at the same moment you do.
 
 ## The tools
 
-**Discovery** — `get_sofia_capabilities`, `get_supported_platforms`, `get_publishing_options`,
-`list_establishments`, `get_establishment`, `list_connected_accounts`, `get_sofia_profile`
+**Setup** — `get_establishment`, `list_establishments`, `set_up_establishment`,
+`rename_establishment`, `get_sofia_profile`, `get_profile_build_status`, `analyze_brand_site`,
+`get_brand_analysis`, `apply_brand_analysis`, `update_brand_profile`, `add_brand_product`
 
-**Accounts** — `connect_social_account`: a link to Sofia where you authorize a missing network in
-your browser. The network's authorization never goes through the conversation.
+**Networks** — `list_connected_accounts`, `connect_social_account` (a link to Sofia where you
+authorize a missing network in your browser), `get_supported_platforms`, `get_publishing_options`
 
-**Media** — `search_media`, `get_media`, `upload_media`
+**Media** — `find_media`, `get_media`, `search_media`, `pick_media`, `show_media`,
+`create_media_upload`, `confirm_media_upload`
 
-**Publications** — `create_publication`, `get_publication`, `list_publications`,
-`update_publication`, `publish_publication`, `validate_publication`, `reschedule_publication`,
-`delete_publication`
+**Publications** — `create_publication_draft`, `get_publication`, `list_publications`,
+`update_publication`, `schedule_publication`, `reschedule_publication`, `unschedule_publication`,
+`publish_publication`, `validate_publication`, `share_publication`, `revoke_publication_share`,
+`delete_publication`, and the legacy `create_publication`
 
-**Campaigns** — `create_campaign`, `propose_campaign_plan`, `list_campaigns`, `get_campaign`,
-`accept_campaign_plan`, `reject_campaign_plan`, `remove_planned_publication`,
-`attach_campaign_media`
+**Campaigns** — `prepare_campaign_plan`, `create_campaign`, `propose_campaign_plan`,
+`list_campaigns`, `get_campaign`, `accept_campaign_plan`, `reject_campaign_plan`,
+`edit_planned_publication`, `remove_planned_publication`, `attach_campaign_media`,
+`update_campaign`, `add_publication_to_campaign`, `get_sofia_capabilities`
 
 **Statistics** — `get_cross_network_insights`, `get_network_insights`,
 `list_network_publications`, `get_publication_metrics`, `list_post_comments`, `get_content_audit`
 
+**Plan** — `get_subscription`: your plan, what it allows and the next offer, with a button that
+opens Sofia to take it. Nothing is paid in the conversation.
+
 ## Skills
 
-- **`sofia-publish`** — profile → accounts → media → post → publish or schedule → verify.
-  Scheduling in a named timezone, and what Sofia does on the two nights a year when an hour
-  happens twice or not at all.
-- **`sofia-campaign`** — the two modes (you write the plan, or Sofia does), and why the control
-  level is a Sofia preference rather than an agent parameter.
+- **`sofia-get-started`** — where the establishment stands, the setup in the conversation, and
+  the plan.
+- **`sofia-publish`** — accounts → media → draft → schedule or publish → verify. Scheduling in a
+  named timezone, and what Sofia does on the two nights a year when an hour happens twice or not
+  at all.
+- **`sofia-campaign`** — Sofia writes the plan and the user reviews it, or the user dictates it;
+  why the control level is a Sofia preference rather than an agent parameter.
 - **`sofia-stats`** — read `status` before `value`; `unavailable` is not zero.
 
 ## Elsewhere than Claude Code
