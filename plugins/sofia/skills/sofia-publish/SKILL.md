@@ -78,5 +78,5 @@ forward, an hour does not exist: Sofia answers `skipped`, and the user picks ano
 ## When the plan says no
 
 A post beyond the plan's monthly quota is refused with `plan-publication-quota-reached`. Call
-`get_subscription` with that `reason`, `upgradeTo` and `renewsAt`: it shows the user their plan
+`get_subscription` with that `reason`, `upgradeTo`, `renewsAt` and `platforms`: it shows the user their plan
 and the offer that lifts the limit, taken on Sofia. Never work around the limit.

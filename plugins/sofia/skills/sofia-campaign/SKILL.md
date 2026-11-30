@@ -19,7 +19,9 @@ the user has reviewed it. Tell the user, then follow it with **`get_campaign`**,
 the plan day by day.
 
 Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first) or
-**`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. Before
+**`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
+cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
+tell the user and offer to prepare a new one with `prepare_campaign_plan`. Before
 accepting, `remove_planned_publication` drops an entry, `edit_planned_publication` changes an
 entry's title, text, day or time as the user dictates, and `attach_campaign_media` adds a visual.
 

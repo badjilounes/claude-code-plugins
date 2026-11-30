@@ -34,4 +34,4 @@ the setup.
 allows and what the next offer adds, in a view whose button opens Sofia, where they take it in
 their browser. Nothing is paid in the conversation. Call it when the user asks about their plan,
 and whenever a tool refuses with a plan code (`plan-…`) or `plan-exhausted`, passing that `reason`,
-`upgradeTo` and `renewsAt`. Never work around a limit of the plan.
+`upgradeTo`, `renewsAt` and `platforms`. Never work around a limit of the plan.
