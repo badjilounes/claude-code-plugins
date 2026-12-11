@@ -18,8 +18,10 @@ service business.
    answers with a view where the user chooses to finish here or on the Sofia website, gives the
    name and activity, connects a first network and says how Sofia publishes. Let the view run;
    without a view, ask the name and the activity yourself and call `set_up_establishment`.
-3. **Named, no network yet**: offer to connect one with `connect_social_account`; the user
-   authorizes it in their browser, on Sofia. Then call `set_up_establishment` again with the
+3. **Named, no network yet** (`setup.hasActivity` true, `setup.isOnboardingCompleted` false): call
+   `list_establishments` too. It answers with the view that connects a first network; let it run
+   and do not offer a network in text. Without a view, offer one with `connect_social_account`; the
+   user authorizes it in their browser, on Sofia. Then call `set_up_establishment` again with the
    `controlMode` the user chose (`auto` or `manual`: ask, never choose for them). A mode given
    before the first network is saved at once, and the answer says so.
 4. **Ready**: say in one sentence which establishment and networks are ready, then offer to draft

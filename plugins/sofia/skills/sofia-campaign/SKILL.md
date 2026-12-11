@@ -18,7 +18,8 @@ the user has reviewed it. Tell the user, then follow it with **`get_campaign`**,
 `planning` (how far along it is) until the status is `awaiting_plan_validation`. Its view shows
 the plan day by day.
 
-Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first) or
+Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first, and when
+`get_campaign` carries `publishingTerms`, show each notice word for word before accepting) or
 **`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
 cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
 tell the user they can retry it in Sofia, from their campaigns (Retry), which does not count as a
@@ -36,7 +37,8 @@ rather than keeping half of it: fix and resubmit.
 
 `create_campaign` without a plan follows the account preference: when that preference is
 automatic, Sofia schedules the posts on its own. Use it only when the user explicitly asks Sofia
-to proceed without reviewing the plan.
+to proceed without reviewing the plan, and never for a campaign on YouTube or TikTok, whose notice
+must be shown before the plan is scheduled.
 
 ## The control level is not yours
 
