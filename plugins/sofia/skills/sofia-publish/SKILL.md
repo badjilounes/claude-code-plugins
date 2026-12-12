@@ -2,8 +2,8 @@
 name: sofia-publish
 description: >-
   Write and publish a social-media post with Sofia. Use when asked to post, draft, schedule or
-  publish something to Instagram, Facebook, X or LinkedIn, to reuse a media from the library, to
-  add a photo, to connect a social network that is missing, or to check whether a post went out.
+  publish something to Instagram, Facebook, X, LinkedIn or another network connected to Sofia, to
+  reuse a media from the library, to add a photo, to connect a social network that is missing, or to check whether a post went out.
   Drives the Sofia MCP tools.
 ---
 
@@ -46,7 +46,7 @@ legacy tool: prefer `create_publication_draft`, and never use it for YouTube or 
 
 ## YouTube and TikTok
 
-These two networks open account by account: offer one only when `list_connected_accounts` lists it.
+Offer one of these networks only when `list_connected_accounts` lists it.
 
 - `get_publishing_options` gives what the connected account may choose there (audiences,
   interactions, video length). The other networks have no options to read.
