@@ -26,7 +26,7 @@ Sofia needs these before it can publish. Both start in the conversation:
 
 1. **Set up your business.** Write to Claude: `Set up Sofia for my business`. Give its name and
    what it does.
-2. **Connect a network.** Instagram, Facebook, X or LinkedIn: Claude gives you a link, and you
+2. **Connect a network.** Instagram, Facebook, X, LinkedIn or any other network open to your Sofia account: Claude gives you a link, and you
    authorize the network in your browser, on Sofia. Claude never sees your network password.
 
 During the setup you also choose how Sofia publishes: automatically, or only after you approve. If
