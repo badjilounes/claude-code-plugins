@@ -18,7 +18,8 @@ the user has reviewed it. Tell the user, then follow it with **`get_campaign`**,
 `planning` (how far along it is) until the status is `awaiting_plan_validation`. Its view shows
 the plan day by day.
 
-Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first) or
+Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first, and when
+`get_campaign` carries `publishingTerms`, show each notice word for word before accepting) or
 **`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
 cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
 tell the user they can retry it in Sofia, from their campaigns (Retry), which does not count as a
@@ -30,13 +31,15 @@ entry's title, text, day or time as the user dictates, and `attach_campaign_medi
 ## When the user dictates the posts
 
 Only then write the plan yourself: `get_sofia_capabilities` lists the valid templates, tones and
-posting strategies, use those **exact** values. Hand it over with `create_campaign { plan }` or
-`propose_campaign_plan` on an existing campaign. Sofia refuses a plan whole, with a named reason,
+posting strategies, use those **exact** values. Create the campaign
+with `prepare_campaign_plan`, then hand your plan over with `propose_campaign_plan`, the only tool
+that takes one: it waits for the user's approval. Sofia refuses a plan whole, with a named reason,
 rather than keeping half of it: fix and resubmit.
 
-`create_campaign` without a plan follows the account preference: when that preference is
-automatic, Sofia schedules the posts on its own. Use it only when the user explicitly asks Sofia
-to proceed without reviewing the plan.
+`create_campaign` takes no plan and follows the account preference: when that preference is
+automatic, the plan Sofia writes is accepted at once and its posts are scheduled. Use it only when the user explicitly asks Sofia
+to proceed without reviewing the plan, and never for a campaign on YouTube or TikTok, whose notice
+must be shown before the plan is scheduled.
 
 ## The control level is not yours
 

@@ -12,7 +12,7 @@ description: >-
 The `sofia` tools come with this plugin. You do not add an MCP server, and there is no key to
 paste: the first call returns a 401, your client follows it to Sofia's consent screen, and the
 user approves in their browser. The first consent asks for every scope at once (`read`, `write`,
-`publish`, `stats`).
+`publish`, `stats`, `media`).
 
 ## Which establishment
 
@@ -28,8 +28,9 @@ the user picked one, pass its `establishmentId` to every later call. Never pick 
    offers that this establishment has not connected yet.
 2. **Media**: to reuse one for the post you write, `find_media` then `get_media` (neither shows a
    view). `search_media` is for showing the library to the user. To add a file, `create_media_upload`
-   reserves an upload and returns a link the user opens to drop the file, then `confirm_media_upload`
-   checks it in. You cannot upload a file attached to the chat yourself: hand the user the link.
+   reserves an upload. If you hold the file in a sandbox, run its `curlExample`, then call
+   `confirm_media_upload`. If you cannot, give the user its `userUploadUrl`: they drop the file on
+   Sofia, and `find_media` returns it. Do not call `confirm_media_upload` for that deposit.
 3. **`create_publication_draft`**: the post, saved as a draft. Nothing is scheduled, nothing goes
    out. It shows the user a card of the post.
 4. **`schedule_publication`** to send it later, or **`publish_publication`** to send it now. Both
@@ -37,12 +38,22 @@ the user picked one, pass its `establishmentId` to every later call. Never pick 
 5. **`get_publication`** to confirm what actually went out, network by network.
 
 `unschedule_publication` puts a scheduled post back to draft; `reschedule_publication` moves it;
-`update_publication` rewrites it; `delete_publication` deletes it in Sofia but does not
-un-publish what a network already shows: say so before calling it. `create_publication` is a
-legacy tool: prefer `create_publication_draft`.
+`update_publication` rewrites it. `delete_publication` cannot be undone: it deletes the post in
+Sofia, and a post already published on Facebook, X or LinkedIn is removed from the network too. On
+the other networks, Instagram included, the published post stays online. Say which applies and wait
+for the user's confirmation before calling it. `create_publication` is a
+legacy tool: prefer `create_publication_draft`, and never use it for YouTube or TikTok.
 
-`get_publishing_options` gives what a TikTok account may choose (audiences, interactions); the
-other networks have no options to read.
+## YouTube and TikTok
+
+These two networks open account by account: offer one only when `list_connected_accounts` lists it.
+
+- `get_publishing_options` gives what the connected account may choose there (audiences,
+  interactions, video length). The other networks have no options to read.
+- On YouTube, Sofia publishes Shorts: a vertical video of 3 minutes at most, with a title.
+- When a publication or a campaign carries `publishingTerms`, show the user each notice **word for
+  word** before you schedule, validate, publish or accept, and go on only once they agree. The
+  network requires that the person sees it before the upload.
 
 ## When a network is missing
 

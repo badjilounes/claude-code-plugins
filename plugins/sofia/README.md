@@ -9,8 +9,8 @@ claude plugin marketplace add badjilounes/claude-code-plugins
 claude plugin install sofia@badjilounes
 ```
 
-Then ask for anything Sofia does. The first call returns a 401, Claude Code follows it to Sofia's
-consent screen, you approve in your browser, and that is the whole setup.
+Your first request opens Sofia's consent screen in your browser. Sign in or create your Sofia
+account there, approve, and come back to the conversation.
 
 **No key to paste. No password in a config file.** The plugin's entire configuration is one URL:
 
@@ -20,20 +20,40 @@ consent screen, you approve in your browser, and that is the whole setup.
 
 Any valid Sofia account works. There is no waiting list.
 
+## First steps
+
+Sofia needs these before it can publish. Both start in the conversation:
+
+1. **Set up your business.** Write to Claude: `Set up Sofia for my business`. Give its name and
+   what it does.
+2. **Connect a network.** Instagram, Facebook, X or LinkedIn: Claude gives you a link, and you
+   authorize the network in your browser, on Sofia. Claude never sees your network password.
+
+During the setup you also choose how Sofia publishes: automatically, or only after you approve. If
+you choose automatic, campaign posts can go out without another approval, starting with a first
+campaign Sofia may prepare after the setup.
+
+Then ask for a first post:
+
+- `Draft an Instagram post announcing our new weekend brunch`
+- `Schedule this draft for Tuesday at 9am`
+- `How did my posts perform over the last 28 days?`
+
 ## What you are agreeing to
 
 The consent screen names the application asking, the domain it will redirect to, and the
-permissions it wants. The first consent asks for all four at once: claude.ai does not come back
+permissions it wants. The first consent asks for all of them at once: claude.ai does not come back
 for a narrower one later, so asking one at a time left it stuck on a refusal.
 
 | Scope | What it opens |
 | --- | --- |
 | `read` | profile, connected accounts, media library, publications, campaigns, plan |
-| `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network — nothing is sent to a network |
+| `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network; also delete a post, which removes it from Facebook, X and LinkedIn when it is already published there, and finish the setup, which in automatic mode can start a first campaign |
 | `publish` | send a post, schedule one, accept a campaign plan |
 | `stats` | reach, engagement, per-post metrics, comments |
+| `media` | add photos and videos to your media library |
 
-You can narrow the grant when you consent; a tool outside it answers `insufficient_scope`.
+A tool outside the permissions you granted answers `insufficient_scope` and does nothing.
 
 An application you do not recognise is flagged as such on the consent screen. A recognised
 integration is only ever labelled recognised when **both** its declared identity and its
@@ -41,7 +61,7 @@ redirection match what Sofia expects — a familiar-looking domain is not enough
 
 ## Revoking
 
-**Sofia → Settings → Connected applications → Revoke.** It takes effect on the connector's next
+**Sofia → Settings → Connected apps → Revoke.** It takes effect on the connector's next
 call — not when some token expires. Signing out of all your devices on the web revokes your
 connectors too; the reverse is not true.
 
@@ -86,8 +106,8 @@ opens Sofia to take it. Nothing is paid in the conversation.
 - **`sofia-get-started`** — where the establishment stands, the setup in the conversation, and
   the plan.
 - **`sofia-publish`** — accounts → media → draft → schedule or publish → verify. Scheduling in a
-  named timezone, and what Sofia does on the two nights a year when an hour happens twice or not
-  at all.
+  named timezone, what Sofia does on the two nights a year when an hour happens twice or not
+  at all, and the notice a network requires before a post is sent to it.
 - **`sofia-campaign`** — Sofia writes the plan and the user reviews it, or the user dictates it;
   why the control level is a Sofia preference rather than an agent parameter.
 - **`sofia-stats`** — read `status` before `value`; `unavailable` is not zero.
@@ -101,7 +121,7 @@ The same server works with any MCP client that speaks OAuth. The URL is always
 | Client | How |
 | --- | --- |
 | Claude Code | this plugin, or `claude mcp add --transport http sofia https://mcp.sofia-post.com` |
-| claude.ai | Settings → Connectors → Add custom connector, paste the URL |
+| claude.ai | find Sofia in the connectors directory, or add a custom connector with the URL |
 | Cursor | add an MCP server of type `http` with that URL |
 | ChatGPT | developer mode → add a connector |
 | Gemini | add an MCP server with that URL |
@@ -111,6 +131,14 @@ The same server works with any MCP client that speaks OAuth. The URL is always
 > `insufficient_scope`, how it handles refresh and revocation — is recorded in the Sofia
 > repository as it is actually tested. Where a client has not been through that yet, expect the
 > connection to work and the finer points to be unproven.
+
+## Data and support
+
+The plugin runs no code on your machine: it holds skills and the address of Sofia's server. What
+you ask Claude to do with Sofia is sent to `https://mcp.sofia-post.com`, under your account.
+
+- Privacy policy: <https://www.sofia-post.com/en/privacy-policy>
+- Help: <https://support.sofia-post.com/en/aide/agent/ai-connector>, or `support@sofia-post.com`
 
 ## Requires
 
