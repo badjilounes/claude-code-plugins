@@ -31,13 +31,13 @@ entry's title, text, day or time as the user dictates, and `attach_campaign_medi
 ## When the user dictates the posts
 
 Only then write the plan yourself: `get_sofia_capabilities` lists the valid templates, tones and
-posting strategies, use those **exact** values. Hand it over with
-`propose_campaign_plan` on an existing campaign: it is the only tool that takes a plan. Sofia
-refuses a plan whole, with a named reason, rather than keeping half of it: fix and resubmit.
+posting strategies, use those **exact** values. Create the campaign
+with `prepare_campaign_plan`, then hand your plan over with `propose_campaign_plan`, the only tool
+that takes one: it waits for the user's approval. Sofia refuses a plan whole, with a named reason,
+rather than keeping half of it: fix and resubmit.
 
-`create_campaign` and `propose_campaign_plan` follow the account preference: when that preference
-is automatic, the plan is accepted at once and its posts are scheduled. Say so and confirm before
-handing over a plan. `create_campaign` takes no plan: Sofia writes it. Use it only when the user explicitly asks Sofia
+`create_campaign` takes no plan and follows the account preference: when that preference is
+automatic, the plan Sofia writes is accepted at once and its posts are scheduled. Use it only when the user explicitly asks Sofia
 to proceed without reviewing the plan, and never for a campaign on YouTube or TikTok, whose notice
 must be shown before the plan is scheduled.
 
