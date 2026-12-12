@@ -28,8 +28,9 @@ the user picked one, pass its `establishmentId` to every later call. Never pick 
    offers that this establishment has not connected yet.
 2. **Media**: to reuse one for the post you write, `find_media` then `get_media` (neither shows a
    view). `search_media` is for showing the library to the user. To add a file, `create_media_upload`
-   reserves an upload and returns a link the user opens to drop the file, then `confirm_media_upload`
-   checks it in. You cannot upload a file attached to the chat yourself: hand the user the link.
+   reserves an upload. If you hold the file in a sandbox, run its `curlExample`, then call
+   `confirm_media_upload`. If you cannot, give the user its `userUploadUrl`: they drop the file on
+   Sofia, and `find_media` returns it. Do not call `confirm_media_upload` for that deposit.
 3. **`create_publication_draft`**: the post, saved as a draft. Nothing is scheduled, nothing goes
    out. It shows the user a card of the post.
 4. **`schedule_publication`** to send it later, or **`publish_publication`** to send it now. Both
@@ -37,8 +38,10 @@ the user picked one, pass its `establishmentId` to every later call. Never pick 
 5. **`get_publication`** to confirm what actually went out, network by network.
 
 `unschedule_publication` puts a scheduled post back to draft; `reschedule_publication` moves it;
-`update_publication` rewrites it; `delete_publication` deletes it in Sofia but does not
-un-publish what a network already shows: say so before calling it. `create_publication` is a
+`update_publication` rewrites it. `delete_publication` cannot be undone: it deletes the post in
+Sofia, and a post already published on Facebook, X or LinkedIn is removed from the network too. On
+the other networks, Instagram included, the published post stays online. Say which applies and wait
+for the user's confirmation before calling it. `create_publication` is a
 legacy tool: prefer `create_publication_draft`, and never use it for YouTube or TikTok.
 
 ## YouTube and TikTok

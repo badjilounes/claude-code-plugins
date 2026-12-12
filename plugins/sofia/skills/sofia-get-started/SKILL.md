@@ -23,12 +23,14 @@ service business.
    and do not offer a network in text. Without a view, offer one with `connect_social_account`; the
    user authorizes it in their browser, on Sofia. Then call `set_up_establishment` again with the
    `controlMode` the user chose (`auto` or `manual`: ask, never choose for them). A mode given
-   before the first network is saved at once, and the answer says so.
+   before the first network is saved at once, and the answer says so. Before they choose, tell them
+   what it changes: closing the setup can start a first campaign. With `auto`, its posts can go out
+   without another approval; with `manual`, they wait for it.
 4. **Ready**: say in one sentence which establishment and networks are ready, then offer to draft
    a first post.
 
-Never ask for a password or a network credential, and never publish or schedule anything during
-the setup.
+Never ask for a password or a network credential, and never publish or schedule anything yourself
+during the setup.
 
 ## The plan
 

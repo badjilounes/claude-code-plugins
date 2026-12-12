@@ -22,12 +22,16 @@ Any valid Sofia account works. There is no waiting list.
 
 ## First steps
 
-Sofia needs two things before it can publish. Both start in the conversation:
+Sofia needs these before it can publish. Both start in the conversation:
 
 1. **Set up your business.** Write to Claude: `Set up Sofia for my business`. Give its name and
    what it does.
 2. **Connect a network.** Instagram, Facebook, X or LinkedIn: Claude gives you a link, and you
    authorize the network in your browser, on Sofia. Claude never sees your network password.
+
+During the setup you also choose how Sofia publishes: automatically, or only after you approve. If
+you choose automatic, campaign posts can go out without another approval, starting with a first
+campaign Sofia may prepare after the setup.
 
 Then ask for a first post:
 
@@ -44,7 +48,7 @@ for a narrower one later, so asking one at a time left it stuck on a refusal.
 | Scope | What it opens |
 | --- | --- |
 | `read` | profile, connected accounts, media library, publications, campaigns, plan |
-| `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network — nothing is sent to a network |
+| `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network; also delete a post, which removes it from Facebook, X and LinkedIn when it is already published there, and finish the setup, which in automatic mode can start a first campaign |
 | `publish` | send a post, schedule one, accept a campaign plan |
 | `stats` | reach, engagement, per-post metrics, comments |
 | `media` | add photos and videos to your media library |
@@ -57,7 +61,7 @@ redirection match what Sofia expects — a familiar-looking domain is not enough
 
 ## Revoking
 
-**Sofia → Settings → Connected applications → Revoke.** It takes effect on the connector's next
+**Sofia → Settings → Connected apps → Revoke.** It takes effect on the connector's next
 call — not when some token expires. Signing out of all your devices on the web revokes your
 connectors too; the reverse is not true.
 
