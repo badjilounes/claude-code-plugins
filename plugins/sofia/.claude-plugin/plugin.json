@@ -7,7 +7,7 @@
     "name": "Sofia",
     "email": "support@sofia-post.com"
   },
-  "homepage": "https://www.sofia-post.com/en-US/ai-agents/claude",
+  "homepage": "https://www.sofia-post.com/ai-agents/claude",
   "repository": "https://github.com/badjilounes/claude-code-plugins",
   "license": "MIT",
   "icon": "./assets/icon.svg",

@@ -51,7 +51,7 @@
         "claude-code"
       ],
       "source": "./plugins/sofia",
-      "homepage": "https://www.sofia-post.com/en-US/ai-agents/claude"
+      "homepage": "https://www.sofia-post.com/ai-agents/claude"
     },
     {
       "name": "acceptance",
