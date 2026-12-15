@@ -33,24 +33,25 @@
     {
       "name": "sofia",
       "displayName": "Sofia",
-      "description": "Drive Sofia, the multi-channel AI social-publishing platform, from Claude.\n\nConnects by consent: one URL, no key to paste, no password in a config file. Set up your establishment and connect a network in the conversation, reuse or upload media, write, schedule and publish posts on Instagram, Facebook, X and LinkedIn, prepare a campaign plan you review before anything is scheduled, read your statistics, and see your plan with the offer that lifts a limit, taken on Sofia.\n\nRevoked from Sofia in one click.\n\nDeveloped by @badjilounes.",
+      "description": "Write, schedule and publish social media posts for your small business on every network you connected to Sofia, then read how they perform.\n\nConnects by consent: one URL, no key to paste, no password in a config file. Set up your establishment and connect a network in the conversation, reuse or upload media, write, schedule and publish posts on Instagram, Facebook, X and LinkedIn, prepare a campaign plan you review before anything is scheduled, read your statistics, and see your plan with the offer that lifts a limit, taken on Sofia.\n\nRevoked from Sofia in one click.\n\nDeveloped by @badjilounes.",
       "author": {
         "name": "Sofia",
         "email": "support@sofia-post.com"
       },
       "category": "productivity",
       "keywords": [
-        "mcp",
-        "claude-code",
         "sofia",
         "social-media",
         "publishing",
+        "scheduling",
+        "instagram",
+        "small-business",
         "campaigns",
-        "oauth",
-        "ai"
+        "mcp",
+        "claude-code"
       ],
       "source": "./plugins/sofia",
-      "homepage": "https://sofia-post.com"
+      "homepage": "https://www.sofia-post.com/en-US/ai-agents/claude"
     },
     {
       "name": "acceptance",
