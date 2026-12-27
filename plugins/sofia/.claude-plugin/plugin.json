@@ -1,8 +1,8 @@
 {
   "name": "sofia",
   "displayName": "Sofia",
-  "version": "1.1.6",
-  "description": "Drive Sofia, the multi-channel AI social-publishing platform, from Claude. Connects by consent: no key to paste, no password in a config file. Set up your establishment, connect a network, reuse or upload media, write, schedule and publish posts on Instagram, Facebook, X and LinkedIn, prepare a campaign plan to review, read your statistics, and see your plan and the offer that lifts a limit.",
+  "version": "1.1.7",
+  "description": "Draft, schedule and publish social posts with Sofia. Choose photos and videos in Sofia, review campaign plans and compare results across connected networks.",
   "author": {
     "name": "Sofia",
     "email": "support@sofia-post.com"
@@ -11,7 +11,10 @@
   "repository": "https://github.com/badjilounes/claude-code-plugins",
   "license": "MIT",
   "icon": "./assets/icon.svg",
-  "privacyPolicyUrl": "https://www.sofia-post.com/en/privacy-policy",
+  "documentationUrl": "https://support.sofia-post.com/en-US/aide/agent/ai-connector",
+  "supportUrl": "https://www.sofia-post.com/en-US/contact",
+  "privacyPolicyUrl": "https://www.sofia-post.com/en-US/privacy-policy",
+  "termsOfServiceUrl": "https://www.sofia-post.com/en-US/terms-of-use",
   "keywords": [
     "mcp",
     "sofia",

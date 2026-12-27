@@ -1,8 +1,15 @@
 # Sofia (Claude Code plugin)
 
-Drive **Sofia**, the multi-channel AI social-publishing platform, from Claude: Claude Code, claude.ai and Cowork.
+Use **Sofia** from Claude to draft, schedule and publish posts, plan campaigns and compare
+results across your connected social networks. You need a Sofia account and authorize access
+in your browser.
 
 ## Install
+
+In the Claude app, open **Customize → Plugins**, add the `badjilounes/claude-code-plugins`
+marketplace and install **Sofia**. See the [Claude setup guide](https://www.sofia-post.com/en-US/ai-agents/claude).
+
+In Claude Code, run these two commands.
 
 ```bash
 claude plugin marketplace add badjilounes/claude-code-plugins
@@ -12,13 +19,11 @@ claude plugin install sofia@badjilounes
 Your first request opens Sofia's consent screen in your browser. Sign in or create your Sofia
 account there, approve, and come back to the conversation.
 
-**No key to paste. No password in a config file.** The plugin's entire configuration is one URL:
+You do not need an API key or a password in a config file. The plugin connects to one MCP server.
 
 ```json
 { "mcpServers": { "sofia": { "type": "http", "url": "https://mcp.sofia-post.com" } } }
 ```
-
-Any valid Sofia account works. There is no waiting list.
 
 ## First steps
 
@@ -26,39 +31,45 @@ Sofia needs these before it can publish. Both start in the conversation:
 
 1. **Set up your business.** Write to Claude: `Set up Sofia for my business`. Give its name and
    what it does.
-2. **Connect a network.** Instagram, Facebook, X or LinkedIn: Claude gives you a link, and you
-   authorize the network in your browser, on Sofia. Claude never sees your network password.
+2. **Connect a network.** Choose Instagram, Facebook, X, LinkedIn or TikTok if available.
+   Authorize the network in your browser, on Sofia. Claude never needs your network password.
    YouTube is not open to assistants: its videos are approved in the Sofia app.
 
 During the setup you also choose how Sofia publishes: automatically, or only after you approve. If
 you choose automatic, campaign posts can go out without another approval, starting with a first
 campaign Sofia may prepare after the setup.
 
-Then ask for a first post:
+## Try it
 
-- `Draft an Instagram post announcing our new weekend brunch`
-- `Schedule this draft for Tuesday at 9am`
-- `How did my posts perform over the last 28 days?`
+- `Which networks are connected to my business in Sofia?`
+- `Draft a Facebook post in Sofia announcing our weekend brunch. Save it as a draft only.`
+- `Show me how my Instagram posts performed in Sofia over the last 28 days.`
+
+## Add a photo or video
+
+Choose an existing item in Sofia or ask to add one. You select and upload the file yourself
+in Sofia's upload view or on <https://app.sofia-post.com>. If the view is unavailable, open
+the media library for the same establishment. Return to Claude and identify the item you want
+to use. The plugin does not read files from your device or send chat attachments to Sofia.
+
+Saving a draft or adding a photo does not schedule a post. Check the post, audience and time
+before approving publication. Anyone with a public preview link can view the shared post.
 
 ## What you are agreeing to
 
-The consent screen names the application asking, the domain it will redirect to, and the
-permissions it wants. The first consent asks for all of them at once: claude.ai does not come back
-for a narrower one later, so asking one at a time left it stuck on a refusal.
+The consent screen names the application, the domain it will redirect to and the permissions
+it requests. The first consent requests all five scopes together.
 
 | Scope | What it opens |
 | --- | --- |
 | `read` | profile, connected accounts, media library, publications, campaigns, plan |
-| `write` | create and modify posts, campaigns and media, and hand you a link to connect a missing network; also delete a post, which removes it from Facebook, X and LinkedIn when it is already published there, and finish the setup, which in automatic mode can start a first campaign |
+| `write` | Create and edit posts, campaigns and media, connect networks and complete setup. Automatic mode can start a campaign. Deleting a post also removes it from Facebook, X and LinkedIn if already published there. |
 | `publish` | send a post, schedule one, accept a campaign plan |
 | `stats` | reach, engagement, per-post metrics, comments |
 | `media` | add photos and videos to your media library |
 
-A tool outside the permissions you granted answers `insufficient_scope` and does nothing.
-
-An application you do not recognise is flagged as such on the consent screen. A recognised
-integration is only ever labelled recognised when **both** its declared identity and its
-redirection match what Sofia expects — a familiar-looking domain is not enough.
+If you see `insufficient_scope`, check the permissions in Sofia. Reconnect only if you want to
+grant the missing permission. Never paste passwords or access tokens into the conversation.
 
 ## Revoking
 
@@ -68,11 +79,9 @@ connectors too; the reverse is not true.
 
 ## Choosing the establishment
 
-If your account manages several establishments, you pick one **in the conversation**: the tool
-answers `{ kind: "choose_establishment", establishments: [...] }`, the assistant shows you the
-list and calls again with your answer. One establishment and it never asks. The consent you gave carries no
-establishment — it says "this person, on whichever establishment they are currently a member of".
-Leave one, and the connector loses it at the same moment you do.
+If you manage several establishments, choose one in the Sofia view or name it in the conversation.
+The connector can access only establishments you belong to. When you leave one, the connector
+loses access to it.
 
 ## The tools
 
@@ -89,8 +98,9 @@ Leave one, and the connector loses it at the same moment you do.
 authorize a missing network in your browser), `get_supported_platforms`, `get_publishing_options`
 
 **Media** — `find_media`, `get_media`, `search_media`, `pick_media`, `show_media`,
-`create_media_upload`, `confirm_media_upload`, `show_media_upload`, `choose_media_cover`,
-`restore_media_cover`, `rerun_media_analysis`
+`show_media_upload`, `choose_media_cover`, `restore_media_cover`, `rerun_media_analysis`.
+The server also exposes `create_media_upload` and `confirm_media_upload` for direct transfers.
+The plugin's skills use the user-operated upload view instead.
 
 **Publications** — `create_publication_draft`, `get_publication`, `show_publication`,
 `list_publications`, `update_publication`, `schedule_publication`, `reschedule_publication`,
@@ -108,20 +118,15 @@ authorize a missing network in your browser), `get_supported_platforms`, `get_pu
 `get_network_insights`, `list_network_publications`, `get_publication_metrics`,
 `list_post_comments`, `get_content_audit`
 
-**Plan** — `get_subscription`: your plan, what it allows and the next offer, with a button that
-opens Sofia to take it. Nothing is paid in the conversation.
+**Plan** — `get_subscription` shows your current plan and available options on request.
+You manage your subscription in Sofia.
 
 ## Skills
 
-- **`sofia-get-started`** — where the establishment stands, the setup in the conversation, how
-  Sofia writes for the brand, and the plan.
-- **`sofia-publish`** — accounts → visual, chosen by the user → draft → schedule or publish →
-  verify. Scheduling in a named timezone, what Sofia does on the two nights a year when an hour
-  happens twice or not at all, and the notice a network requires before a post is sent to it.
-- **`sofia-campaign`** — Sofia writes the plan and the user reviews it, or the user dictates it;
-  why the control level is a Sofia preference rather than an agent parameter.
-- **`sofia-stats`** — which tool answers which question, how old the figures are, and why an
-  absent figure is not zero.
+- **`sofia-get-started`** checks setup, connected networks, brand settings and plan details.
+- **`sofia-publish`** helps you choose media, draft a post, approve a time and verify delivery.
+- **`sofia-campaign`** helps you prepare, revise and approve a series of posts.
+- **`sofia-stats`** compares performance and explains missing or delayed figures.
 
 ## Elsewhere than Claude Code
 
@@ -132,24 +137,32 @@ The same server works with any MCP client that speaks OAuth. The URL is always
 | Client | How |
 | --- | --- |
 | Claude Code | this plugin, or `claude mcp add --transport http sofia https://mcp.sofia-post.com` |
-| claude.ai | find Sofia in the connectors directory, or add a custom connector with the URL |
+| claude.ai | add a custom connector with the URL |
 | Cursor | add an MCP server of type `http` with that URL |
 | ChatGPT | developer mode → add a connector |
 | Gemini | add an MCP server with that URL |
 
-> **Interop is verified client by client, and this table says what is configured, not what was
-> observed.** Each client's real behaviour — how it registers, whether it follows a step-up on
-> `insufficient_scope`, how it handles refresh and revocation — is recorded in the Sofia
-> repository as it is actually tested. Where a client has not been through that yet, expect the
-> connection to work and the finer points to be unproven.
+Support for interactive views and permission changes varies by client.
 
 ## Data and support
 
-The plugin runs no code on your machine: it holds skills and the address of Sofia's server. What
-you ask Claude to do with Sofia is sent to `https://mcp.sofia-post.com`, under your account.
+The plugin contains four skills and a remote MCP connection. It installs no local service
+or hooks. Claude sends tool arguments to <https://mcp.sofia-post.com> under your Sofia account.
+Depending on the request, these can include business details, post text, media references,
+campaign goals, selected networks and publication times. Sofia returns the requested account
+information, media, posts, statistics or comments. When you authorize publication, Sofia sends
+the post and its selected media to the chosen networks.
 
-- Privacy policy: <https://www.sofia-post.com/en/privacy-policy>
-- Help: <https://support.sofia-post.com/en/aide/agent/ai-connector>, or `support@sofia-post.com`
+Sofia records usage information associated with your account, including tool names, time taken,
+outcome and interactions with its views. When provided, this can include a conversation identifier
+and a short reason for the call. See the [privacy policy](https://www.sofia-post.com/en-US/privacy-policy)
+for details on analytics, retention and your rights. The [terms of use](https://www.sofia-post.com/en-US/terms-of-use)
+cover the service.
+
+If a request times out, check your posts or calendar in Sofia before retrying to avoid
+duplicates. For setup help, see the [connector guide](https://support.sofia-post.com/en-US/aide/agent/ai-connector).
+For support or security reports, [contact Sofia](https://www.sofia-post.com/en-US/contact)
+or email `support@sofia-post.com`.
 
 ## Requires
 
