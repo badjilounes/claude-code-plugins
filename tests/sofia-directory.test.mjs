@@ -21,10 +21,23 @@ test('Sofia skills leave transfers to the client or the user', () => {
     assert.match(text, /native file transfer/i, name);
     assert.match(text, /declines or cancels.*stop/i, name);
     assert.match(text, /uncertain.*find_media/i, name);
-    assert.match(text, /https:\/\/app\.sofia-post\.com/, name);
   }
   assert.match(read('README.md'), /upload\.sofia-post\.com/);
   assert.doesNotMatch(read('README.md'), /does not .*send chat attachments/);
+});
+
+test('Sofia skills carry no web address and no command wording', () => {
+  // In December 2026 the directory's automatic policy review refused other plugins for either one
+  // in a skill. Their authors report that the README and the link fields of plugin.json are exempt
+  // unless another file names them, so skills do not name the README either. Write "the Sofia web
+  // app" instead of its address.
+  const skills = readdirSync(new URL('skills/', root), { withFileTypes: true });
+  for (const { name } of skills.filter(entry => entry.isDirectory())) {
+    const text = read(`skills/${name}/SKILL.md`);
+    assert.doesNotMatch(text, /https?:|\bwww\.|\bsofia-post\.com\b/i, name);
+    assert.doesNotMatch(text, /\b(?:commands?|terminal|shell|install(?:s|ed|ing)?|downloads?|fetch)\b/i, name);
+    assert.doesNotMatch(text, /\bREADME\b/i, name);
+  }
 });
 
 test('Sofia documents its remote server and listing links', () => {
