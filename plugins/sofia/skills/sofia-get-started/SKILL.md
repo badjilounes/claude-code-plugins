@@ -35,7 +35,25 @@ A tool that refuses with `establishment_not_set_up` sends you back to step 2: ca
 `list_establishments`, do not retry the refused call.
 
 Never ask for a password or a network credential. During setup, never call a publishing or
-scheduling tool. If the user wants to add a file, let them upload it in Sofia's media library.
+scheduling tool.
+
+## Add media after setup
+
+For a new file, use the establishment and file the user chose. Ask if either is unclear.
+When the client supports native file transfer and offers `import_media_file`, use it once per
+selected file. Let the client supply the reference and handle consent. For a generated visual,
+set `origin` to `ai_generated`. Use the returned media id and URL directly on success.
+Never invent a file reference, read a local path, run a transfer command or share a signed link.
+Do not send the file again or call a separate upload confirmation tool.
+
+If the user declines or cancels, stop. Also stop on a permission or quota refusal. If the result
+is uncertain, check `find_media` first and ask before risking a duplicate. Never retry automatically.
+
+If native transfer is unavailable or a technical failure left no media in Sofia, open
+`show_media_upload`. Without a view, offer `userUploadUrl` only for that establishment's media page on
+`https://app.sofia-post.com`. Otherwise direct the user to the media library in Sofia. Wait
+for them to confirm the manual upload, then use `find_media` in that establishment. Ask them to
+choose if several items match. Adding a file never authorizes publishing.
 
 ## The brand
 

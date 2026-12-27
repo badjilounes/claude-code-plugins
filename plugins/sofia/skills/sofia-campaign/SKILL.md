@@ -34,10 +34,7 @@ Before accepting:
 - `edit_planned_publication` changes an entry's title, text, day or time as the user dictates it.
 - `rewrite_planned_publication` has Sofia write one entry again, with an instruction if they give one.
 - `remove_planned_publication` drops an entry.
-- For a new file, open `show_media_upload` for the campaign's establishment. Without a view,
-  direct the user to the media library on <https://app.sofia-post.com>. Only the user uploads
-  the file. Never transfer chat attachments or local files. Wait for the user to confirm the
-  upload, then locate the file with `find_media`.
+- For new files, follow the transfer steps below before attaching the selected media.
 - Use `attach_campaign_media` only with a visual the user selected through `pick_media`, named
   or chose after uploading. Ask when the match is ambiguous (`media_not_chosen`).
 
@@ -77,3 +74,21 @@ older plan with other limits. Explain the current refusal (`plan-campaign-not-in
 `plan-campaign-too-long`, `plan-campaign-quota-reached`) and any reset date. If the user asks
 about their options, call `get_subscription` with the available `reason`, `upgradeTo` and
 `renewsAt`. Never work around a limit by writing the posts of a refused campaign one by one.
+
+## Add a campaign visual
+
+For a new file, use the establishment and file the user chose. Ask if either is unclear.
+When the client supports native file transfer and offers `import_media_file`, use it once per
+selected file. Let the client supply the reference and handle consent. For a generated visual,
+set `origin` to `ai_generated`. Use the returned media id and URL directly on success.
+Never invent a file reference, read a local path, run a transfer command or share a signed link.
+Do not send the file again or call a separate upload confirmation tool.
+
+If the user declines or cancels, stop. Also stop on a permission or quota refusal. If the result
+is uncertain, check `find_media` first and ask before risking a duplicate. Never retry automatically.
+
+If native transfer is unavailable or a technical failure left no media in Sofia, open
+`show_media_upload`. Without a view, offer `userUploadUrl` only for that establishment's media page on
+`https://app.sofia-post.com`. Otherwise direct the user to the media library in Sofia. Wait
+for them to confirm the manual upload, then use `find_media` in that establishment. Ask them to
+choose if several items match. Adding a file never authorizes publishing.

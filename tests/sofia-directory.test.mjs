@@ -7,7 +7,7 @@ import { test } from 'node:test';
 const root = new URL('../plugins/sofia/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 
-test('Sofia skills keep file transfers in the user interface', () => {
+test('Sofia skills leave transfers to the client or the user', () => {
   const skills = readdirSync(new URL('skills/', root), { withFileTypes: true });
   for (const { name } of skills.filter(entry => entry.isDirectory())) {
     const text = read(`skills/${name}/SKILL.md`);
@@ -15,10 +15,16 @@ test('Sofia skills keep file transfers in the user interface', () => {
     assert.doesNotMatch(text, /\b(?:create_media_upload|confirm_media_upload|uploadUrl)\b/i, name);
     assert.doesNotMatch(text, /\b(?:curlExample|curl|wget)\b|!`|^\s*```(?:bash|sh|shell|zsh)\b/im, name);
   }
-  for (const name of ['sofia-publish', 'sofia-campaign']) {
-    assert.match(read(`skills/${name}/SKILL.md`), /\bshow_media_upload\b[\s\S]*?\bfind_media\b/);
+  for (const name of ['sofia-publish', 'sofia-campaign', 'sofia-get-started']) {
+    const text = read(`skills/${name}/SKILL.md`);
+    assert.match(text, /\bimport_media_file\b.*?\bshow_media_upload\b.*?\buserUploadUrl\b.*?\bfind_media\b/s, name);
+    assert.match(text, /native file transfer/i, name);
+    assert.match(text, /declines or cancels.*stop/i, name);
+    assert.match(text, /uncertain.*find_media/i, name);
+    assert.match(text, /https:\/\/app\.sofia-post\.com/, name);
   }
-  assert.match(read('skills/sofia-publish/SKILL.md'), /\buserUploadUrl\b/);
+  assert.match(read('README.md'), /upload\.sofia-post\.com/);
+  assert.doesNotMatch(read('README.md'), /does not .*send chat attachments/);
 });
 
 test('Sofia documents its remote server and listing links', () => {

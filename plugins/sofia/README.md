@@ -47,10 +47,15 @@ campaign Sofia may prepare after the setup.
 
 ## Add a photo or video
 
-Choose an existing item in Sofia or ask to add one. You select and upload the file yourself
-in Sofia's upload view or on <https://app.sofia-post.com>. If the view is unavailable, open
-the media library for the same establishment. Return to Claude and identify the item you want
-to use. The plugin does not read files from your device or send chat attachments to Sofia.
+Choose an existing item or ask to add a specific file to an establishment. With native file
+transfer enabled, Claude asks for approval and sends the selected file to `upload.sofia-post.com`.
+Sofia receives a file reference, type, size and any supplied name or digest to prepare the transfer.
+Only after approval does Claude send the file itself. Sofia checks the file and adds it to the
+selected establishment's library. Decline to stop the transfer.
+
+If native transfer is unavailable, choose your file in Sofia's upload view. Without a view, use
+the link to the media library on <https://app.sofia-post.com>. Tell Claude when the upload finishes
+so it can find your file. If a transfer was interrupted, check the library before adding it again.
 
 Saving a draft or adding a photo does not schedule a post. Check the post, audience and time
 before approving publication. Anyone with a public preview link can view the shared post.
@@ -99,8 +104,8 @@ authorize a missing network in your browser), `get_supported_platforms`, `get_pu
 
 **Media** — `find_media`, `get_media`, `search_media`, `pick_media`, `show_media`,
 `show_media_upload`, `choose_media_cover`, `restore_media_cover`, `rerun_media_analysis`.
-The server also exposes `create_media_upload` and `confirm_media_upload` for direct transfers.
-The plugin's skills use the user-operated upload view instead.
+When available, `import_media_file` handles a single JPEG, PNG or WebP up to 10 MiB or an MP4
+or MOV up to 100 MiB. Other clients can still use `create_media_upload` and `confirm_media_upload`.
 
 **Publications** — `create_publication_draft`, `get_publication`, `show_publication`,
 `list_publications`, `update_publication`, `schedule_publication`, `reschedule_publication`,
@@ -137,12 +142,16 @@ The same server works with any MCP client that speaks OAuth. The URL is always
 | Client | How |
 | --- | --- |
 | Claude Code | this plugin, or `claude mcp add --transport http sofia https://mcp.sofia-post.com` |
-| claude.ai | add a custom connector with the URL |
+| claude.ai | choose Sofia in the Connectors Directory for native transfers |
 | Cursor | add an MCP server of type `http` with that URL |
 | ChatGPT | developer mode → add a connector |
 | Gemini | add an MCP server with that URL |
 
-Support for interactive views and permission changes varies by client.
+Support for interactive views, file transfer and permission changes varies by client.
+[Claude file transfers](https://claude.com/docs/connectors/building/files) require a Directory
+connection, an approved file host and access on your account. Adding a server by URL or installing
+this plugin alone does not grant that access. If you have two Sofia connections, choose the
+Directory connection for transfers.
 
 ## Data and support
 
