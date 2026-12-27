@@ -54,6 +54,7 @@ say so.
   otherwise. They are dated, not live: quote `collectedAt`, or `collection.collectedAt` for the
   insights. When the user wants newer ones, `refresh: true` on the insights tools asks the networks
   again.
+- **`list_network_publications`** gives the last reading Sofia stored: quote `metrics.capturedAt`.
 - **`get_publication_metrics`, `list_post_comments` and `get_content_audit`** are read from the networks
   and kept five minutes: quote `fetchedAt`.
 
@@ -62,7 +63,7 @@ When a user asks "is this up to date?", give the date rather than reassuring the
 ## When the plan says no
 
 Free reads the figures under each publication (`get_publication_performance`), not the account
-statistics. Lite reads one network at a time: pass its `platform`. Plus and Business read every network
-together. A refusal (`plan-statistics-not-included`, `plan-statistics-one-network`) goes to
-`get_subscription` with its `reason` and `upgradeTo`. Never rebuild a refused comparison network by
-network.
+statistics. Lite reads one network at a time: ask which one, then pass its `platform`. Plus and Business
+read every network together. A refusal (`plan-statistics-not-included`, `plan-statistics-one-network`)
+goes to `get_subscription` with its `reason` and `upgradeTo`. Never add networks or posts together to
+rebuild a refused total.

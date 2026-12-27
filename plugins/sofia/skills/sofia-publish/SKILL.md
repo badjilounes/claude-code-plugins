@@ -18,8 +18,10 @@ user approves in their browser. The first consent asks for every scope at once (
 
 Every tool takes an optional `establishmentId` or `establishmentName`. With one establishment,
 Sofia resolves it. With several, a tool answers `{ kind: "choose_establishment", establishments:
-[...] }`: that is **not an error**, show the list, ask, then call again with the chosen id. Once
-the user picked one, pass its `establishmentId` to every later call. Never pick for the user.
+[...] }`: that is **not an error**, and nothing is done yet. Follow what the result says: where it shows
+a view, the user picks there, so do not list the establishments in text; without a view, list them and
+ask. Then call the same tool again with the chosen id, and pass it to every later call. Never pick for
+the user.
 
 ## The order that works
 
@@ -50,6 +52,9 @@ for the user's confirmation before calling it. `create_publication` is a legacy 
 A request sent from a Sofia view ends with a line that names its establishment: the user set everything
 there, so create the draft in the same turn, without a question, unless it carries no visual.
 
+When Sofia does not answer, the post may still have been saved or sent: read it with `get_publication`
+before you try again, and do not tell the user that nothing left.
+
 ## The visual is the user's choice
 
 Sofia refuses a media of the library that the user did not choose (`media_not_chosen`): nothing is
@@ -60,7 +65,8 @@ count:
   an id. Pass that id **exactly as written**: it proves the choice.
 - **They name the file.** Find it with `find_media`, then pass its id and the name they said in
   `namedMedia`. What the photo shows is not its name. In a client that shows no view, list the file
-  names in words and use the one they answer.
+  names in words and use the one they answer. Lite refuses a search
+  (`plan-library-search-not-included`): read the library page by page, without `search`.
 - **They just added it**, through you or in Sofia.
 
 When they gave no visual, ask before the draft: one of their library, a file of theirs, or text only
