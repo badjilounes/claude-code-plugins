@@ -1,5 +1,6 @@
 // Run with node --test tests/sofia-directory.test.mjs. Keep tests outside the installed plugin.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
@@ -31,7 +32,17 @@ test('Sofia documents its remote server and listing links', () => {
     assert.equal(new URL(manifest[field]).protocol, 'https:', field);
     assert.ok(readme.includes(manifest[field]), `README missing ${field}`);
   }
-  assert.ok(read(manifest.icon).length > 0);
   assert.equal(manifest.license, 'MIT');
   assert.match(read('LICENSE'), /MIT License/);
+});
+
+test('Sofia uses the official orange-to-pink gradient icon for assistants', () => {
+  const { icon } = JSON.parse(read('.claude-plugin/plugin.json'));
+  // Pin the generated tile from playground-factory@d855166e57, apps/sophia-app/assets/logo.svg (ADR 0915).
+  const svg = read(icon).replaceAll('\r\n', '\n');
+  assert.equal(
+    createHash('sha256').update(svg).digest('hex'),
+    '4216619b2195baa4240faab0d4dcd6326defc900fe9be11cdb30f6d44c2addb7',
+    'The manifest icon must match the official Sofia tile from generate-brand-icons.mjs',
+  );
 });
