@@ -19,7 +19,8 @@ the user has reviewed it. Tell the user, then follow it with **`get_campaign`**,
 the plan day by day.
 
 Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user first, and when
-`get_campaign` carries `publishingTerms`, show each notice word for word before accepting) or
+`get_campaign` carries `publishingTerms`, show each notice word for word before accepting; a message
+from the view that accepts the plan is that confirmation) or
 **`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
 cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
 call `retry_campaign_planning`, which does not count as a new campaign. `planningRetriesLeft` says how
@@ -56,9 +57,10 @@ No tool takes a `controlLevel`, and the API refuses one coming from a connector.
 
 ## When the plan says no
 
-The Free plan includes no campaign, apart from the one Sofia may prepare at the end of the setup. Lite
-allows one a month, of 7 days at most; Plus as many as they want, of 31 days at most; Business longer
-ones. A refusal comes with a plan code (`plan-campaign-not-included`, `plan-campaign-too-long`,
+Each establishment has its own offer. Free includes no campaign. Lite allows one a month, of 7 days at
+most; Plus as many as they want, of 31 days at most. An account from before these offers may hold an
+older plan with other limits: go by what Sofia answers, not by this list. A refusal comes with a plan
+code (`plan-campaign-not-included`, `plan-campaign-too-long`,
 `plan-campaign-quota-reached`). Call `get_subscription` with that `reason`, `upgradeTo` and `renewsAt`:
 it shows the user their plan and the offer that lifts the limit, with a button that opens Sofia. Never
 work around it, for instance by writing the posts of a refused campaign one by one.

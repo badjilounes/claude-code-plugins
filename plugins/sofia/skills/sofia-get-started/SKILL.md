@@ -27,8 +27,8 @@ the tool that serves it: check nothing first. Otherwise:
    user authorizes it in their browser, on Sofia. Then call `set_up_establishment` again with the
    `controlMode` the user chose (`auto` or `manual`: ask, never choose for them). A mode given
    before the first network is saved at once, and the answer says so. Before they choose, tell them
-   what it changes: closing the setup can start a first campaign. With `auto`, its posts can go out
-   without another approval; with `manual`, they wait for it.
+   what it changes: with `auto`, the posts of a campaign can go out without another approval; with
+   `manual`, they wait for it.
 4. **Ready**: say in one sentence which establishment and networks are ready, then offer the next
    useful step: a first post when nothing has been published yet.
 
@@ -50,9 +50,9 @@ and the strategy Sofia writes with. When a text does not sound like them:
 
 ## The plan
 
-`get_subscription` shows the user their Sofia plan (Free, Lite, Plus or Business), what it allows
-and what the next offer adds, in a view whose button opens Sofia, where they take it in their
-browser. Nothing is paid in the conversation. Call it when the user asks about their plan,
+`get_subscription` shows the user their Sofia plan (Free, Lite or Plus; an older account may hold
+another one), what it allows and what the next offer adds, in a view whose button opens Sofia, where they
+take it in their browser. Nothing is paid in the conversation. Call it when the user asks about their plan,
 and whenever a tool refuses with a plan code (`plan-…`) or `plan-exhausted`, passing that `reason`,
 `upgradeTo`, `renewsAt` and `platforms`. Each establishment has its own plan. Never work around a
 limit of the plan.

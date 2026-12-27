@@ -55,15 +55,19 @@ say so.
   insights. When the user wants newer ones, `refresh: true` on the insights tools asks the networks
   again.
 - **`list_network_publications`** gives the last reading Sofia stored: quote `metrics.capturedAt`.
-- **`get_publication_metrics`, `list_post_comments` and `get_content_audit`** are read from the networks
-  and kept five minutes: quote `fetchedAt`.
+- **`get_publication_metrics` and `list_post_comments`** are read from the network when you call them, and
+  their answers carry no date: say that you have just read them.
+- **`get_content_audit`** reads the text, the media and the hashtags of the posts published through Sofia,
+  not their figures: it has no reading date to quote.
 
 When a user asks "is this up to date?", give the date rather than reassuring them.
 
 ## When the plan says no
 
-Free reads the figures under each publication (`get_publication_performance`), not the account
-statistics. Lite reads one network at a time: ask which one, then pass its `platform`. Plus and Business
-read every network together. A refusal (`plan-statistics-not-included`, `plan-statistics-one-network`)
+Each establishment has its own offer. Free reads the figures under each publication
+(`get_publication_performance`), not the account statistics. Lite reads one network at a time: ask which
+one, then pass its `platform`. Plus reads every network together. An account from before these offers may
+hold an older plan with other limits: go by what Sofia answers, not by this list. A refusal
+(`plan-statistics-not-included`, `plan-statistics-one-network`)
 goes to `get_subscription` with its `reason` and `upgradeTo`. Never add networks or posts together to
 rebuild a refused total.
