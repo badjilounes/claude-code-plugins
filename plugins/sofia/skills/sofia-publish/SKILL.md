@@ -135,9 +135,10 @@ forward, an hour does not exist: Sofia answers `skipped`, and the user picks ano
 
 ## When the plan says no
 
-Each establishment has its own offer: Free, Lite or Plus. Free has a monthly number of posts per network,
-and it does not open the library: a photo the user sends still works. Lite lets the user browse the
-library, Plus also searches it. An account from before these offers may hold an older plan with other
-limits: go by what Sofia answers, not by this list. A post beyond the monthly quota is refused with `plan-publication-quota-reached`. Call `get_subscription` with that
-`reason`, `upgradeTo`, `renewsAt` and `platforms`: it shows the user their plan and the offer that lifts
-the limit, taken on Sofia. Never work around the limit.
+Each establishment has its own offer: Free, Lite or Plus. Free has a monthly number of posts per
+network, and it does not open the library: a photo the user sends still works. Lite lets the user browse
+the library, Plus also searches it. An account from before these offers may hold an older plan with
+other limits: go by what Sofia answers, not by this list. A post beyond the monthly quota is refused
+with `plan-publication-quota-reached`. Call `get_subscription` with that `reason`, `upgradeTo`,
+`renewsAt` and `platforms`: it shows the user their plan and the offer that lifts the limit, taken on
+Sofia. Never work around the limit.

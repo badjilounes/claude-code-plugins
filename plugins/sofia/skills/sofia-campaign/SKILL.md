@@ -60,7 +60,7 @@ No tool takes a `controlLevel`, and the API refuses one coming from a connector.
 Each establishment has its own offer. Free includes no campaign. Lite allows one a month, of 7 days at
 most; Plus as many as they want, of 31 days at most. An account from before these offers may hold an
 older plan with other limits: go by what Sofia answers, not by this list. A refusal comes with a plan
-code (`plan-campaign-not-included`, `plan-campaign-too-long`,
-`plan-campaign-quota-reached`). Call `get_subscription` with that `reason`, `upgradeTo` and `renewsAt`:
-it shows the user their plan and the offer that lifts the limit, with a button that opens Sofia. Never
-work around it, for instance by writing the posts of a refused campaign one by one.
+code (`plan-campaign-not-included`, `plan-campaign-too-long`, `plan-campaign-quota-reached`). Call
+`get_subscription` with that `reason`, `upgradeTo` and `renewsAt`: it shows the user their plan and the
+offer that lifts the limit, with a button that opens Sofia. Never work around it, for instance by
+writing the posts of a refused campaign one by one.

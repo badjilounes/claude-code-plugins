@@ -66,8 +66,7 @@ When a user asks "is this up to date?", give the date rather than reassuring the
 
 Each establishment has its own offer. Free reads the figures under each publication
 (`get_publication_performance`), not the account statistics. Lite reads one network at a time: ask which
-one, then pass its `platform`. Plus reads every network together. An account from before these offers may
-hold an older plan with other limits: go by what Sofia answers, not by this list. A refusal
-(`plan-statistics-not-included`, `plan-statistics-one-network`)
-goes to `get_subscription` with its `reason` and `upgradeTo`. Never add networks or posts together to
-rebuild a refused total.
+one, then pass its `platform`. Plus reads every network together. An account from before these offers
+may hold an older plan with other limits: go by what Sofia answers, not by this list. A refusal
+(`plan-statistics-not-included`, `plan-statistics-one-network`) goes to `get_subscription` with its
+`reason` and `upgradeTo`. Never add networks or posts together to rebuild a refused total.
