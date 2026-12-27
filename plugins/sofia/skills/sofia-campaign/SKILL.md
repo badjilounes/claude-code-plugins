@@ -13,7 +13,7 @@ A campaign is one objective and a plan of publications.
 ## The usual way: Sofia writes the plan, the user reviews it
 
 Call **`prepare_campaign_plan`** with the objective. Sofia writes the plan in about a minute and
-it **waits for the user's approval whatever the account preference**: nothing is scheduled before
+it **waits for the user's approval whatever the establishment's preference**: nothing is scheduled before
 the user has reviewed it. Tell the user, then follow it with **`get_campaign`**, which carries
 `planning` (how far along it is) until the status is `awaiting_plan_validation`. Its view shows
 the plan day by day.
@@ -22,36 +22,43 @@ Then **`accept_campaign_plan`** (it schedules the posts: confirm with the user f
 `get_campaign` carries `publishingTerms`, show each notice word for word before accepting) or
 **`reject_campaign_plan`** with a reason; the reason steers the plan Sofia writes next. If Sofia
 cannot write that next plan, `get_campaign` says so (status `failed`, the last plan `rejected`):
-tell the user they can retry it in Sofia, from their campaigns (Retry), which does not count as a
-new campaign; once its three retries are used up, the Sofia team takes over (Contact support). Do
-not create another campaign for it. Before
-accepting, `remove_planned_publication` drops an entry, `edit_planned_publication` changes an
-entry's title, text, day or time as the user dictates, and `attach_campaign_media` adds a visual.
+call `retry_campaign_planning`, which does not count as a new campaign. `planningRetriesLeft` says how
+many retries remain; once there are none, the Sofia team takes over (Contact support, in Sofia). Do not
+create another campaign for it.
+
+Before accepting:
+
+- `edit_planned_publication` changes an entry's title, text, day or time as the user dictates it.
+- `rewrite_planned_publication` has Sofia write one entry again, with an instruction if they give one.
+- `remove_planned_publication` drops an entry.
+- `attach_campaign_media` adds a visual, which the user chooses: with `pick_media`, by naming the file,
+  or by sending it. A media you chose yourself is refused (`media_not_chosen`).
 
 ## When the user dictates the posts
 
 Only then write the plan yourself: `get_sofia_capabilities` lists the valid templates, tones and
-posting strategies, use those **exact** values. Create the campaign
-with `prepare_campaign_plan`, then hand your plan over with `propose_campaign_plan`, the only tool
-that takes one: it waits for the user's approval. Sofia refuses a plan whole, with a named reason,
-rather than keeping half of it: fix and resubmit.
+posting strategies, use those **exact** values. Create the campaign with `prepare_campaign_plan`,
+follow `get_campaign` until the status is `awaiting_plan_validation`, then hand your plan over with
+`propose_campaign_plan`, the only tool that takes one: it replaces the plan Sofia wrote and waits for
+the user's approval. Handed over earlier, your plan could be replaced by Sofia's. Sofia refuses a plan
+whole, with a named reason, rather than keeping half of it: fix and resubmit.
 
-`create_campaign` takes no plan and follows the account preference: when that preference is
-automatic, the plan Sofia writes is accepted at once and its posts are scheduled. Use it only when the user explicitly asks Sofia
-to proceed without reviewing the plan, and never for a campaign on YouTube or TikTok, whose notice
-must be shown before the plan is scheduled.
+`create_campaign` takes no plan and follows the establishment's preference: when it is automatic, the
+plan Sofia writes is accepted at once and its posts are scheduled. Use it only when the user explicitly
+asks Sofia to proceed without reviewing the plan, and never for a campaign on TikTok, whose notice must
+be shown before the plan is scheduled. YouTube takes no campaign here: it is done in Sofia.
 
 ## The control level is not yours
 
-Whether a campaign runs with a human in the loop is the **account's preference**, set in Sofia.
+Whether a campaign runs with a human in the loop is the **establishment's preference**, set in Sofia.
 No tool takes a `controlLevel`, and the API refuses one coming from a connector. A user who wants
 "fully automatic" changes it in Sofia: one screen, and it is their decision.
 
 ## When the plan says no
 
-The Free plan includes no campaign; Starter allows one a month, of seven days at most; Autopilot
-allows longer ones. A refusal comes with a plan code (`plan-campaign-not-included`,
-`plan-campaign-too-long`, `plan-campaign-quota-reached`). Call `get_subscription` with that
-`reason`, `upgradeTo` and `renewsAt`: it shows the user their plan and the offer that lifts the
-limit, with a button that opens Sofia. Never work around it, for instance by writing the posts of
-a refused campaign one by one.
+The Free plan includes no campaign, apart from the one Sofia may prepare at the end of the setup. Lite
+allows one a month, of 7 days at most; Plus as many as they want, of 31 days at most; Business longer
+ones. A refusal comes with a plan code (`plan-campaign-not-included`, `plan-campaign-too-long`,
+`plan-campaign-quota-reached`). Call `get_subscription` with that `reason`, `upgradeTo` and `renewsAt`:
+it shows the user their plan and the offer that lifts the limit, with a button that opens Sofia. Never
+work around it, for instance by writing the posts of a refused campaign one by one.
