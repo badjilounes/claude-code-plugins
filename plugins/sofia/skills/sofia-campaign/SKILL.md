@@ -39,10 +39,17 @@ Before accepting:
 
 Only then write the plan yourself: `get_sofia_capabilities` lists the valid templates, tones and
 posting strategies, use those **exact** values. Create the campaign with `prepare_campaign_plan`,
-follow `get_campaign` until the status is `awaiting_plan_validation`, then hand your plan over with
-`propose_campaign_plan`, the only tool that takes one: it replaces the plan Sofia wrote and waits for
-the user's approval. Handed over earlier, your plan could be replaced by Sofia's. Sofia refuses a plan
-whole, with a named reason, rather than keeping half of it: fix and resubmit.
+follow `get_campaign` until the status is `awaiting_plan_validation`, show the user your plan, and once
+they agree, hand it over with `propose_campaign_plan`, the only tool that takes one: it replaces the plan
+Sofia wrote. Handed over earlier, your plan could be replaced by Sofia's. Sofia refuses a plan whole, with
+a named reason, rather than keeping half of it: fix and resubmit.
+
+**Always confirm the plan with the user before calling `propose_campaign_plan`.** When the establishment
+publishes automatically, submitting the plan may schedule its posts at once. Only a campaign created with
+`prepare_campaign_plan` is sure to wait for `accept_campaign_plan`. On any other campaign, never assume that
+a separate approval will follow: read the status in the answer, and tell the user whether the posts are
+scheduled or still waiting. A plan with TikTok goes only to a campaign created with `prepare_campaign_plan`,
+since its notice must be shown before anything is scheduled.
 
 `create_campaign` takes no plan and follows the establishment's preference: when it is automatic, the
 plan Sofia writes is accepted at once and its posts are scheduled. Use it only when the user explicitly
