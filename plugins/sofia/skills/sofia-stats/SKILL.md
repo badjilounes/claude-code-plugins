@@ -1,40 +1,72 @@
 ---
 name: sofia-stats
 description: >-
-  Read Sofia's social-media statistics — reach, engagement, follower counts, per-post metrics,
-  comments, content audit. Use when asked how a post or an account performed, or to compare
-  networks. Drives the Sofia MCP statistics tools.
+  Read Sofia's social-media statistics — reach, engagement, follower counts, best and worst posts,
+  per-post metrics, comments, content audit. Use when asked how a post or an account performed, what
+  worked, or to compare networks. Drives the Sofia MCP statistics tools.
 ---
 
 # Reading Sofia's statistics
 
-Six tools: `get_cross_network_insights`, `get_network_insights`, `list_network_publications`,
-`get_publication_metrics`, `list_post_comments`, `get_content_audit`. They need the `stats` scope,
-which the first consent asks for with the others: an `insufficient_scope` means this
-connection does not carry it, and the user reconnects Sofia to grant it.
+These tools need the `stats` scope, which the first consent asks for with the others: an
+`insufficient_scope` means this connection does not carry it, and the user reconnects Sofia to grant
+it.
 
-## Read `status` before `value`
+## Which tool answers
 
-Every metric arrives as `{ status, value?, reason?, granularity? }`.
+| The question | The tool |
+| --- | --- |
+| How are we doing? | `get_statistics`, every network or one alone (`platform`). It shows a view |
+| Which posts worked best, or worst? | `rank_publications` |
+| How did this Sofia post do? | `get_publication_performance`, day by day, with its latest comments |
+| How is the audience of a network moving? | `get_network_insights`, or `get_cross_network_insights` side by side |
+| How did a post made on the network itself do? | `list_network_publications` for its `platformPostId`, then `get_publication_metrics` |
+| What do people say? | `list_post_comments`, on Facebook and LinkedIn only |
+| What should we change? | `get_content_audit` |
 
-**`unavailable` is not zero.** It means Sofia could not read the figure — below the network's
-follower threshold, permission not granted, not collected for that period. A model that reads
-`value` without looking at `status` sees `undefined`, writes "0", and the user concludes their
-campaign reached nobody. Say "unknown", and say why.
+`get_statistics` also carries advice: `dismiss_statistics_advice` sets one aside for fourteen days when
+the user asks, `restore_statistics_advice` brings them all back.
 
-Never sum readings of different `granularity`. Never average a figure with a missing one.
+**End on one thing to do next**, drawn from the figures: a format to repeat, a time to try, a post to
+draft. Offer it; do not start it.
+
+## An absent figure is not zero
+
+Some tools give a metric as `{ status, value?, reason?, granularity? }`: read `status` before `value`.
+The others leave the figure out. **`unavailable` or absent means unknown**: below the network's follower
+threshold, permission not granted, not collected for that period. Say "unknown", and say why when
+`reason` gives it. Written as "0", it tells the user their campaign reached nobody.
+
+Never sum readings of different `granularity`, nor the audiences of two networks. Never average a
+figure with a missing one. When `get_statistics` lists networks in `missing`, its total leaves them out:
+say so.
 
 ## What you cannot ask for
 
-- The period is one of **three** values, 28 days at most. A quarter is out of reach — say so
-  instead of stitching windows together.
-- There is no filter by account: one account per platform per establishment.
-- There is no arbitrary date range.
-
-Sending an unsupported parameter does not raise an error; you get something else back and build on
-it without noticing. Ask only for what exists.
+- The period is one of **three**: `last24Hours`, `last7Days`, `last28Days`. A quarter is out of reach:
+  say so instead of stitching windows together.
+- There is no filter by account in the insights: one account per network per establishment.
+- YouTube figures and comments are not served here: the user reads them in Sofia.
 
 ## Freshness
 
-Figures are read live from the networks and cached five minutes. `fetchedAt` says when. When a
-user asks "is this up to date?", quote `fetchedAt` rather than reassuring them.
+- **Account figures are collected in the background**, hourly for an active establishment and daily
+  otherwise. They are dated, not live: quote `collectedAt`, or `collection.collectedAt` for the
+  insights. When the user wants newer ones, `refresh: true` on the insights tools asks the networks
+  again.
+- **`list_network_publications`** gives the last reading Sofia stored: quote `metrics.capturedAt`.
+- **`get_publication_metrics` and `list_post_comments`** are read from the network when you call them, and
+  their answers carry no date: say that you have just read them.
+- **`get_content_audit`** reads the text, the media and the hashtags of the posts published through Sofia,
+  not their figures: it has no reading date to quote.
+
+When a user asks "is this up to date?", give the date rather than reassuring them.
+
+## When the plan says no
+
+Each establishment has its own offer. Free reads the figures under each publication
+(`get_publication_performance`), not the account statistics. Lite reads one network at a time: ask which
+one, then pass its `platform`. Plus reads every network together. An account from before these offers
+may hold an older plan with other limits: go by what Sofia answers, not by this list. A refusal
+(`plan-statistics-not-included`, `plan-statistics-one-network`) goes to `get_subscription` with its
+`reason` and `upgradeTo`. Never add networks or posts together to rebuild a refused total.

@@ -28,6 +28,7 @@ Sofia needs these before it can publish. Both start in the conversation:
    what it does.
 2. **Connect a network.** Instagram, Facebook, X or LinkedIn: Claude gives you a link, and you
    authorize the network in your browser, on Sofia. Claude never sees your network password.
+   YouTube is not open to assistants: its videos are approved in the Sofia app.
 
 During the setup you also choose how Sofia publishes: automatically, or only after you approve. If
 you choose automatic, campaign posts can go out without another approval, starting with a first
@@ -77,40 +78,50 @@ Leave one, and the connector loses it at the same moment you do.
 
 **Setup** — `get_establishment`, `list_establishments`, `set_up_establishment`,
 `rename_establishment`, `get_sofia_profile`, `get_profile_build_status`, `analyze_brand_site`,
-`get_brand_analysis`, `apply_brand_analysis`, `update_brand_profile`, `add_brand_product`
+`get_brand_analysis`, `apply_brand_analysis`, `open_home`, `open_establishment`,
+`set_establishment_time_zone`, `set_publication_signature`
+
+**Brand** — `update_brand_profile`, `add_brand_product`, `update_brand_product`,
+`remove_brand_product`, `preview_brand_strategy`, `change_brand_strategy`,
+`comment_brand_strategy`, `restore_brand_strategy`, `refresh_brand_source`
 
 **Networks** — `list_connected_accounts`, `connect_social_account` (a link to Sofia where you
 authorize a missing network in your browser), `get_supported_platforms`, `get_publishing_options`
 
 **Media** — `find_media`, `get_media`, `search_media`, `pick_media`, `show_media`,
-`create_media_upload`, `confirm_media_upload`
+`create_media_upload`, `confirm_media_upload`, `show_media_upload`, `choose_media_cover`,
+`restore_media_cover`, `rerun_media_analysis`
 
-**Publications** — `create_publication_draft`, `get_publication`, `list_publications`,
-`update_publication`, `schedule_publication`, `reschedule_publication`, `unschedule_publication`,
-`publish_publication`, `validate_publication`, `share_publication`, `revoke_publication_share`,
-`delete_publication`, and the legacy `create_publication`
+**Publications** — `create_publication_draft`, `get_publication`, `show_publication`,
+`list_publications`, `update_publication`, `schedule_publication`, `reschedule_publication`,
+`unschedule_publication`, `publish_publication`, `retry_publication`, `validate_publication`,
+`share_publication`, `revoke_publication_share`, `delete_publication`, and the legacy `create_publication`
 
 **Campaigns** — `prepare_campaign_plan`, `create_campaign`, `propose_campaign_plan`,
 `list_campaigns`, `get_campaign`, `accept_campaign_plan`, `reject_campaign_plan`,
-`edit_planned_publication`, `remove_planned_publication`, `attach_campaign_media`,
-`update_campaign`, `add_publication_to_campaign`, `get_sofia_capabilities`
+`edit_planned_publication`, `rewrite_planned_publication`, `remove_planned_publication`,
+`retry_campaign_planning`, `attach_campaign_media`, `update_campaign`,
+`add_publication_to_campaign`, `get_sofia_capabilities`
 
-**Statistics** — `get_cross_network_insights`, `get_network_insights`,
-`list_network_publications`, `get_publication_metrics`, `list_post_comments`, `get_content_audit`
+**Statistics** — `get_statistics`, `rank_publications`, `get_publication_performance`,
+`dismiss_statistics_advice`, `restore_statistics_advice`, `get_cross_network_insights`,
+`get_network_insights`, `list_network_publications`, `get_publication_metrics`,
+`list_post_comments`, `get_content_audit`
 
 **Plan** — `get_subscription`: your plan, what it allows and the next offer, with a button that
 opens Sofia to take it. Nothing is paid in the conversation.
 
 ## Skills
 
-- **`sofia-get-started`** — where the establishment stands, the setup in the conversation, and
-  the plan.
-- **`sofia-publish`** — accounts → media → draft → schedule or publish → verify. Scheduling in a
-  named timezone, what Sofia does on the two nights a year when an hour happens twice or not
-  at all, and the notice a network requires before a post is sent to it.
+- **`sofia-get-started`** — where the establishment stands, the setup in the conversation, how
+  Sofia writes for the brand, and the plan.
+- **`sofia-publish`** — accounts → visual, chosen by the user → draft → schedule or publish →
+  verify. Scheduling in a named timezone, what Sofia does on the two nights a year when an hour
+  happens twice or not at all, and the notice a network requires before a post is sent to it.
 - **`sofia-campaign`** — Sofia writes the plan and the user reviews it, or the user dictates it;
   why the control level is a Sofia preference rather than an agent parameter.
-- **`sofia-stats`** — read `status` before `value`; `unavailable` is not zero.
+- **`sofia-stats`** — which tool answers which question, how old the figures are, and why an
+  absent figure is not zero.
 
 ## Elsewhere than Claude Code
 
