@@ -60,6 +60,24 @@ so it can find your file. If a transfer was interrupted, check the library befor
 Saving a draft or adding a photo does not schedule a post. Check the post, audience and time
 before approving publication. Anyone with a public preview link can view the shared post.
 
+## What Sofia can do in your name
+
+- **Publish:** send or schedule posts to your networks, retry a failed post, approve a post or a
+  campaign plan. Your real audience sees them.
+- **Delete:** remove a post from Sofia. On Facebook, X and LinkedIn, a published post is deleted from
+  the network too. Remove a product or a planned post.
+- **Change:** edit your posts, campaigns, business profile, products, writing style, time zone and
+  post signature. Add photos and videos.
+- **Access:** connect a network once you authorize it. Open or close a public preview link of a post.
+
+No tool pays, changes your Sofia plan or manages your team.
+
+## Sofia promotion in your posts
+
+Off by default. If you turn on the Sofia signature, each new caption ends with "✦ Posted with Sofia",
+in your language, on every network. You can sign with your brand name instead, or remove the
+signature, by asking Claude or in Sofia's settings.
+
 ## What you are agreeing to
 
 The consent screen names the application, the domain it will redirect to and the permissions
@@ -163,8 +181,10 @@ information, media, posts, statistics or comments. When you authorize publicatio
 the post and its selected media to the chosen networks.
 
 Sofia records usage information associated with your account, including tool names, time taken,
-outcome and interactions with its views. When provided, this can include a conversation identifier
-and a short reason for the call. See the [privacy policy](https://www.sofia-post.com/en-US/privacy-policy)
+outcome, the application, the model when provided and interactions with its views. Sofia does not ask
+Claude why it calls a tool, and these records leave out the content of your requests and the results.
+When the application identifies its own session, they keep only a fingerprint of it, to group calls.
+See the [privacy policy](https://www.sofia-post.com/en-US/privacy-policy)
 for details on analytics, retention and your rights. The [terms of use](https://www.sofia-post.com/en-US/terms-of-use)
 cover the service.
 

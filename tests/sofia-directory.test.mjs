@@ -55,6 +55,16 @@ test('Sofia documents its remote server and listing links', () => {
   assert.match(read('LICENSE'), /MIT License/);
 });
 
+test('Sofia states what it signs, sends, deletes and records', () => {
+  // The connector listing was refused in December 2026 for an unstated signature and undescribed
+  // tools. Since then, Sofia no longer asks Claude for the reason of a call.
+  const readme = read('README.md');
+  assert.match(readme, /## Sofia promotion in your posts\s+Off by default\./);
+  assert.match(readme, /\*\*Publish:\*\*.*\*\*Delete:\*\*.*\*\*Change:\*\*.*\*\*Access:\*\*/s);
+  assert.match(readme, /does not ask\s+Claude why it calls a tool/);
+  assert.doesNotMatch(readme, /short reason for the call|conversation identifier/i);
+});
+
 test('Sofia uses the official orange-to-pink gradient icon for assistants', () => {
   const { icon } = JSON.parse(read('.claude-plugin/plugin.json'));
   // Pin the generated tile from playground-factory@d855166e57, apps/sophia-app/assets/logo.svg (ADR 0915).
